@@ -1,0 +1,63 @@
+{
+  "nodes": 2472,
+  "edges": 5056,
+  "extracted_edges": 4746,
+  "inferred_edges": 310,
+  "ambiguous_edges": 0,
+  "communities": 133,
+  "scoped_files": 308,
+  "extracted_files": 275,
+  "semantic_nodes": 10,
+  "god_nodes": [
+    {
+      "id": "ref_electron",
+      "label": "electron",
+      "degree": 67
+    },
+    {
+      "id": "src_main_managers_windowmanager_windowmanager",
+      "label": "WindowManager",
+      "degree": 56
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 48
+    },
+    {
+      "id": "src_main_platform_platformadapter_platformadapter",
+      "label": "PlatformAdapter",
+      "degree": 48
+    },
+    {
+      "id": "src_main_managers_ipc_baseipchandler_baseipchandler",
+      "label": "BaseIpcHandler",
+      "degree": 47
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 46
+    },
+    {
+      "id": "src_main_managers_hotkeymanager_hotkeymanager",
+      "label": "HotkeyManager",
+      "degree": 44
+    },
+    {
+      "id": "ref_vitest",
+      "label": "vitest",
+      "degree": 43
+    },
+    {
+      "id": "src_main_managers_llmmanager_llmmanager",
+      "label": "LlmManager",
+      "degree": 41
+    },
+    {
+      "id": "src_main_managers_updatemanager_updatemanager",
+      "label": "UpdateManager",
+      "degree": 40
+    }
+  ]
+}
