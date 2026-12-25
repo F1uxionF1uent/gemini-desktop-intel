@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Gemini Desktop (bwendell) \u2014 Upstream Linux Port (6dae4a7e)",
+    "output": "intel/archify/index.html",
+    "viewBox": [
+      1200,
+      800
+    ],
+    "repository": {
+      "url": "https://github.com/bwendell/gemini-desktop",
+      "revision": "6dae4a7e88fba61a4e17aa3a58902c7a2c4f779e"
+    }
+  },
+  "components": [
+    {
+      "id": "packaging",
+      "type": "cloud",
+      "label": "Linux Packaging",
+      "sublabel": "AppImage / deb / rpm / tar.gz",
+      "sources": [
+        {
+          "path": "config/electron-builder.config.cjs"
+        },
+        {
+          "path": "package.json"
+        }
+      ],
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "sandbox_init",
+      "type": "security",
+      "label": "Pre-Hoist Sandbox Guard",
+      "sublabel": "AppArmor + Kernel 7+ V8",
+      "sources": [
+        {
+          "path": "src/main/utils/sandboxInit.ts"
+        },
+        {
+          "path": "src/main/utils/sandboxDetector.ts"
+        }
+      ],
+      "pos": [
+        460,
+        60
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "main_boot",
+      "type": "backend",
+      "label": "Main Process Boot",
+      "sublabel": "main.ts + ApplicationContext",
+      "sources": [
+        {
+          "path": "src/main/main.ts"
+        },
+        {
+          "path": "src/main/ApplicationContext.ts"
+        }
+      ],
+      "pos": [
+        880,
+        60
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "platform_factory",
+      "type": "backend",
+      "label": "PlatformAdapterFactory",
+      "sublabel": "Wayland / X11 / Win / Mac",
+      "sources": [
+        {
+          "path": "src/main/platform/platformAdapterFactory.ts"
+        },
+        {
+          "path": "src/main/platform/PlatformAdapter.ts"
+        }
+      ],
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "wayland_dbus",
+      "type": "messagebus",
+      "label": "Wayland D-Bus Portal",
+      "sublabel": "dbus-next GlobalShortcuts",
+      "sources": [
+        {
+          "path": "src/main/utils/waylandDetector.ts"
+        },
+        {
+          "path": "src/main/utils/dbusFallback.ts"
+        }
+      ],
+      "pos": [
+        460,
+        260
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "managers",
+      "type": "backend",
+      "label": "Native Managers",
+      "sublabel": "Hotkey, Tray, Update, LLM",
+      "sources": [
+        {
+          "path": "src/main/managers/hotkeyManager.ts"
+        },
+        {
+          "path": "src/main/managers/updateManager.ts"
+        },
+        {
+          "path": "src/main/managers/llmManager.ts"
+        }
+      ],
+      "pos": [
+        880,
+        260
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "security_session",
+      "type": "security",
+      "label": "Header Stripper",
+      "sublabel": "X-Frame-Options & CSP",
+      "sources": [
+        {
+          "path": "src/main/utils/security.ts"
+        },
+        {
+          "path": "src/main/utils/constants.ts"
+        }
+      ],
+      "pos": [
+        40,
+        460
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "ipc_manager",
+      "type": "backend",
+      "label": "IPC Patch Surface",
+      "sublabel": "IpcManager + BaseIpcHandler",
+      "sources": [
+        {
+          "path": "src/main/managers/ipcManager.ts"
+        },
+        {
+          "path": "src/shared/constants/ipc-channels.ts"
+        }
+      ],
+      "pos": [
+        460,
+        460
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "preload_bridge",
+      "type": "security",
+      "label": "Preload contextBridge",
+      "sublabel": "window.electronAPI",
+      "sources": [
+        {
+          "path": "src/preload/preload.ts"
+        }
+      ],
+      "pos": [
+        880,
+        460
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "gemini_web",
+      "type": "external",
+      "label": "Google Gemini Web",
+      "sublabel": "gemini.google.com/app",
+      "sources": [
+        {
+          "path": "src/shared/constants/urls.ts"
+        }
+      ],
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "renderer_shell",
+      "type": "frontend",
+      "label": "React 19 Shell",
+      "sublabel": "Tabs, Quick Chat, Iframe",
+      "sources": [
+        {
+          "path": "src/renderer/App.tsx"
+        },
+        {
+          "path": "src/main/utils/injectionScript.ts"
+        }
+      ],
+      "pos": [
+        460,
+        660
+      ],
+      "size": [
+        220,
+        76
+      ]
+    },
+    {
+      "id": "auth_window",
+      "type": "external",
+      "label": "OAuth AuthWindow",
+      "sublabel": "accounts.google.com",
+      "sources": [
+        {
+          "path": "src/main/windows/authWindow.ts"
+        }
+      ],
+      "pos": [
+        880,
+        660
+      ],
+      "size": [
+        220,
+        76
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "packaging",
+      "to": "main_boot",
+      "label": "bundles dist",
+      "labelAt": [
+        355,
+        32
+      ]
+    },
+    {
+      "from": "sandbox_init",
+      "to": "main_boot",
+      "label": "first import",
+      "labelAt": [
+        775,
+        84
+      ]
+    },
+    {
+      "from": "main_boot",
+      "to": "platform_factory",
+      "label": "selects adapter",
+      "labelAt": [
+        295,
+        178
+      ]
+    },
+    {
+      "from": "main_boot",
+      "to": "managers",
+      "label": "DI graph",
+      "labelAt": [
+        1035,
+        195
+      ]
+    },
+    {
+      "from": "main_boot",
+      "to": "security_session",
+      "label": "session policy",
+      "labelAt": [
+        165,
+        395
+      ]
+    },
+    {
+      "from": "platform_factory",
+      "to": "wayland_dbus",
+      "label": "wayland-dbus",
+      "labelAt": [
+        355,
+        282
+      ]
+    },
+    {
+      "from": "managers",
+      "to": "wayland_dbus",
+      "label": "XDG shortcuts",
+      "labelAt": [
+        775,
+        282
+      ]
+    },
+    {
+      "from": "main_boot",
+      "to": "ipc_manager",
+      "label": "registers IPC",
+      "labelAt": [
+        740,
+        395
+      ]
+    },
+    {
+      "from": "ipc_manager",
+      "to": "preload_bridge",
+      "label": "IPC_CHANNELS",
+      "labelAt": [
+        775,
+        482
+      ]
+    },
+    {
+      "from": "preload_bridge",
+      "to": "renderer_shell",
+      "label": "electronAPI",
+      "labelAt": [
+        765,
+        595
+      ]
+    },
+    {
+      "from": "renderer_shell",
+      "to": "gemini_web",
+      "label": "iframe host",
+      "labelAt": [
+        355,
+        682
+      ]
+    },
+    {
+      "from": "security_session",
+      "to": "gemini_web",
+      "label": "strips XFO",
+      "labelAt": [
+        195,
+        595
+      ]
+    },
+    {
+      "from": "renderer_shell",
+      "to": "auth_window",
+      "label": "Google login",
+      "labelAt": [
+        775,
+        682
+      ]
+    },
+    {
+      "from": "auth_window",
+      "to": "security_session",
+      "label": "shared cookies",
+      "labelAt": [
+        360,
+        585
+      ]
+    }
+  ]
+}
