@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>codebase-memory-mcp · gemini-desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e2dfd7;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --badge-official-bg: #dcfce7;
+  --badge-official-fg: #166534;
+  --badge-custom-bg: #e0e7ff;
+  --badge-custom-fg: #3730a3;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --code-bg: #efede7;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-alt: #20242e;
+  --text: #eceef2;
+  --muted: #9ca3af;
+  --border: #2a2f3a;
+  --accent: #2dd4bf;
+  --accent-soft: #132c2a;
+  --badge-official-bg: #143625;
+  --badge-official-fg: #86efac;
+  --badge-custom-bg: #1e2442;
+  --badge-custom-fg: #a5b4fc;
+  --warn-bg: #3b2a10;
+  --warn-fg: #fcd34d;
+  --code-bg: #232732;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "IRANSans", system-ui, -apple-system, sans-serif;
+  line-height: 1.78;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+.container {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  padding-block: 24px 88px;
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+.eyebrow {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.theme-toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle svg { inline-size: 20px; block-size: 20px; }
+h1 {
+  font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+  line-height: 1.35;
+  margin-block: 0 12px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.2rem;
+  margin-block: 32px 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+h3 {
+  font-size: 1.03rem;
+  margin-block: 0 6px;
+  font-weight: 700;
+}
+p { margin-block: 0 14px; color: var(--text); }
+.lead { color: var(--muted); font-size: 0.98rem; }
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block: 18px 24px;
+}
+.callout p:last-child { margin-block-end: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block-end: 14px;
+  box-shadow: var(--shadow);
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.card-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.badge-official { background: var(--badge-official-bg); color: var(--badge-official-fg); }
+.badge-custom { background: var(--badge-custom-bg); color: var(--badge-custom-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 18px;
+}
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+ul.clean {
+  margin-block: 8px 16px;
+  padding-inline-start: 20px;
+}
+ul.clean li { margin-block-end: 8px; }
+.scroll-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  max-width: 100%;
+}
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+.ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ext-btn:hover { border-color: var(--accent); color: var(--accent); }
+.back-hub-btn {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+[data-theme="dark"] .back-hub-btn { color: #0b1414; }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px 18px;
+}
+.search-input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.filter-btn {
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="dark"] .filter-btn.active { color: #0b1414; }
+footer {
+  margin-block-start: 40px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="eyebrow">codebase-memory-mcp 0.13.0</div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر تم روشن و تاریک"></button>
+    </header>
+    
+<h1>شاخص ساختاری codebase-memory-mcp</h1>
+<p class="lead">خروجی باینری رسمی <code>codebase-memory-mcp 0.13.0</code> روی تمام مخزن بالادستی.</p>
+
+<div class="meta-row">
+  <span class="pill">۶۶۰ فایل نمایه‌شده</span>
+  <span class="pill">۵٬۵۱۷ گره</span>
+  <span class="pill">۱۸٬۰۰۷ یال</span>
+  <span class="pill">۰ فایل غیرقابل پارس</span>
+</div>
+
+<div class="callout">
+  <p>پارس جزئی فقط روی ۸ فایل (۱.۲٪) رخ داده که عمدتاً فایل‌های تست و <code>docs/index.html</code> هستند؛ هیچ خطای بحرانی در کدهای اصلی <code>src/main/</code> ثبت نشده است.</p>
+</div>
+
+<h2>مهم‌ترین نقاط داغ (Hotspots) و تاثیر تغییر</h2>
+<ul class="clean">
+  <li><code>BaseIpcHandler.handleError</code> با <strong>fan_in=34</strong>: مرکز ثبت خطای تمام هندلرهای IPC؛ تغییر امضا یا رفتار آن همه ۱۵ هندلر دامنه را تحت‌تاثیر قرار می‌دهد.</li>
+  <li><code>createLogger</code> با <strong>fan_in=17</strong>: ابزار لاگ‌گذاری فرآیند اصلی، شامل لاگ‌های تشخیصی Wayland و سندباکس در CI.</li>
+  <li><code>getPlatformAdapter</code> با <strong>fan_in=16</strong> (و ۲۸ فراخوانی‌کننده در عمق ۳): نقطه‌ی تصمیم‌گیری مرکزی برای تشخیص Wayland در برابر X11، آیکون‌ها، میانبرها و وضعیت آپدیت.</li>
+  <li><code>createSubscription</code> با <strong>fan_in=12</strong>: زیرساخت اشتراک رویدادها در <code>src/preload/</code> که شنونده‌های React را به کانال‌های <code>IPC_CHANNELS</code> وصل می‌کند.</li>
+</ul>
+
+<h2>ردگیری معکوس فراخوانی‌کننده‌های <code>getPlatformAdapter</code></h2>
+<div class="scroll-box">function: working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.getPlatformAdapter
+direction: inbound
+self_recursive: false
+recursive: false
+self_call_policy: omitted
+callers_total: 28
+callers_total_relation: unknown
+callers: 28  (rows: name hop; qn = group prefix empty ? name : prefix + &quot;.&quot; + name; &quot;&quot; marks empty prefix)
+working_dir-c_097bf5a81629407a-upstream-repo.src.main:
+  main 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.badgeManager.BadgeManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.hotkeyManager.HotkeyManager:
+  _registerViaDBusDirect 1
+  _requestWaylandRegistration 2
+  getPlatformHotkeyStatus 1
+  registerShortcuts 1
+  setEnabled 2
+  setIndividualEnabled 1
+  updateAllSettings 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.menuManager.MenuManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.notificationManager.NotificationManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.trayManager.TrayManager:
+  createTray 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.updateManager.UpdateManager:
+  constructor 2
+  devMockEnv 3
+  devMockPlatform 3
+  devReevaluate 2
+  getAdapterForUpdateChecks 1
+  shouldDisableUpdates 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.paths:
+  getIconPath 1
+  getTrayIconPath 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.security:
+  setupMediaPermissions 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.windows.authWindow.AuthWindow:
+  constructor 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.windows.mainWindow.MainWindow:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.AutoUpdateToggle:
+  AutoUpdateToggle 3
+  loadState 3
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.IndividualHotkeyToggles:
+  IndividualHotkeyToggles 3
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.NotificationSettings:
+  NotificationSettings 3
+  loadState 3
+
+</div>
+
+<h2>خلاصه معماری خام (hotspots و boundaries)</h2>
+<div class="scroll-box">project: working_dir-c_097bf5a81629407a-upstream-repo
+total_nodes: 5517
+total_edges: 18007
+edge_types: 24  (cols: type count)
+  USAGE 5923
+  DEFINES 4731
+  CALLS 2600
+  IMPORTS 1959
+  DEFINES_METHOD 953
+  CONTAINS_FILE 654
+  MENTIONS 371
+  REFERENCES_FILE 191
+  CONFIGURES 123
+  WRITES 115
+  CONTAINS_FOLDER 80
+  SIMILAR_TO 80
+  SEMANTICALLY_RELATED 61
+  INHERITS 31
+  TESTS_FILE 29
+  RAISES 28
+  SPAWNS 22
+  OVERRIDE 21
+  TESTS 17
+  IMPLEMENTS 9
+  CALL_REFERENCE 3
+  HTTP_CALLS 3
+  LISTENS_ON 2
+  HAS_BRANCH 1
+hotspots: 10  (cols: qn fan_in)
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.ipc.BaseIpcHandler.BaseIpcHandler.handleError 34
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.logger.createLogger 17
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.getPlatformAdapter 16
+  working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.utils.logger.createRendererLogger 13
+  working_dir-c_097bf5a81629407a-upstream-repo.src.preload.createSubscription.createSubscription 12
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.types.tabs.getTabFrameName 11
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.utils.releaseNotes.getReleaseNotesUrl 9
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.types.hotkeys.isGlobalHotkey 8
+  working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.context.ToastContext.useToast 8
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.ipc.BaseIpcHandler.BaseIpcHandler.broadcastToAllWindows 7
+boundaries: 10  (cols: from to calls)
+  e2e shared 51
+  main shared 11
+  unit main 9
+  renderer preload 9
+  unit renderer 8
+  e2e renderer 8
+  main coordinated 7
+  renderer main 6
+  coordinated helpers 5
+  unit helpers 4
+layers: 13  (cols: name layer reason)
+  - api &quot;has HTTP route definitions&quot;
+  com/favicon api &quot;has HTTP route definitions&quot;
+  coordinated core &quot;high fan-in (7 in, 5 out)&quot;
+  dbus-hotkey-test internal &quot;fan-in=0, fan-out=0&quot;
+  e2e entry &quot;only outbound calls&quot;
+  github api &quot;has HTTP route definitions&quot;
+  helpers core &quot;high fan-in (9 in, 0 out)&quot;
+  main internal &quot;fan-in=15, fan-out=18&quot;
+  preload core &quot;high fan-in (9 in, 0 out)&quot;
+  renderer core &quot;high fan-in (16 in, 15 out)&quot;
+  shared core &quot;high fan-in (62 in, 0 out)&quot;
+  unit entry &quot;only outbound calls&quot;
+  wdio internal &quot;fan-in=0, fan-out=0&quot;
+
+</div>
+
+    <footer>
+      تهیه‌شده از سورس بالادستی <code>bwendell/gemini-desktop</code> در کامیت <code>6dae4a7e</code> (بدون دستکاری در فورک تمیز و بدون کدهای پچ پل).
+    </footer>
+  </main>
+  <a class="back-hub-btn" href="../index.html" aria-label="بازگشت به هاب اصلی">→ بازگشت به هاب</a>
+  
+<script>
+(function() {
+  const key = 'gd-intel-theme';
+  const saved = localStorage.getItem(key);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initial);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function render(t) { btn.innerHTML = t === 'dark' ? sunIcon : moonIcon; }
+  render(initial);
+  btn.addEventListener('click', function() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(key, next);
+    render(next);
+  });
+})();
+</script>
+
+</body>
+</html>
