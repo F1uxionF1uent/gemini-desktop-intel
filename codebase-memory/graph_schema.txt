@@ -1,0 +1,47 @@
+node_labels: 16  (cols: label count)
+  Variable 1480
+  Method 953
+  Function 841
+  File 654
+  Module 645
+  Section 388
+  Interface 178
+  Type 143
+  Class 91
+  Folder 86
+  EnvVar 43
+  Process 9
+  Route 3
+  Branch 1
+  Channel 1
+  Project 1
+edge_types: 24  (cols: type count)
+  USAGE 5923
+  DEFINES 4731
+  CALLS 2600
+  IMPORTS 1959
+  DEFINES_METHOD 953
+  CONTAINS_FILE 654
+  MENTIONS 371
+  REFERENCES_FILE 191
+  CONFIGURES 123
+  WRITES 115
+  CONTAINS_FOLDER 80
+  SIMILAR_TO 80
+  SEMANTICALLY_RELATED 61
+  INHERITS 31
+  TESTS_FILE 29
+  RAISES 28
+  SPAWNS 22
+  OVERRIDE 21
+  TESTS 17
+  IMPLEMENTS 9
+  CALL_REFERENCE 3
+  HTTP_CALLS 3
+  LISTENS_ON 2
+  HAS_BRANCH 1
+total: 40
+returned: 40
+has_more: false
+adr_present: false
+
