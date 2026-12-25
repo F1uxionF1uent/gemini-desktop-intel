@@ -1,0 +1,22 @@
+function: isV8SandboxIncompatibleKernel
+direction: inbound
+self_recursive: false
+recursive: false
+self_call_policy: omitted
+callers_total: 9
+callers_total_relation: unknown
+callers: 9  (rows: name hop; qn = group prefix empty ? name : prefix + "." + name; "" marks empty prefix)
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.hotkeyManager.HotkeyManager:
+  _registerViaDBusDirect 2
+  _requestWaylandRegistration 3
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.llmManager.LlmManager:
+  downloadModel 2
+  ensureNativeAvailable 1
+  isNativeAvailable 2
+  loadModel 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.llmManager:
+  importNodeLlamaCpp 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback:
+  isDBusFallbackAvailable 1
+  registerViaDBus 1
+
