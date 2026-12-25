@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": {
+    "name": "bwendell/gemini-desktop",
+    "url": "https://github.com/bwendell/gemini-desktop",
+    "targetSha": "6dae4a7e88fba61a4e17aa3a58902c7a2c4f779e",
+    "version": "0.12.1",
+    "license": "MIT",
+    "status": "On hiatus (July 2026)"
+  },
+  "coreFinding": "bwendell/gemini-desktop is NOT a binary port or wrapper around Google's Windows executable. It is a ground-up cross-platform Electron 39 + React 19 + TypeScript 5.9 client that embeds https://gemini.google.com/app inside a frameless iframe, stripping X-Frame-Options and CSP frame-ancestors strictly for Google/Gemini domains.",
+  "layers": [
+    {
+      "id": "packaging-ci",
+      "name": "لایه بسته‌بندی لینوکس و پایپ‌لاین CI",
+      "files": [
+        "config/electron-builder.config.cjs",
+        "package.json",
+        ".github/workflows/_build.yml",
+        ".github/workflows/_release.yml"
+      ],
+      "rationale": "Builds native x64 Linux artifacts (AppImage, deb, rpm, tar.gz) directly from Vite frontend + TypeScript Electron main output using electron-builder 26.8.1.",
+      "boundary": "Produces packaged release/ artifacts; excludes ~677MB of non-target node-llama-cpp platform binaries while unpacking native .node files from asar.",
+      "keyInvariant": "npmRebuild is true on Linux (required for dbus-next/usocket) and false on Windows to avoid cross-platform rebuild failures."
+    },
+    {
+      "id": "sandbox-bootstrap",
+      "name": "لایه راه‌اندازی زودهنگام و گارد سندباکس لینوکس",
+      "files": [
+        "src/main/utils/sandboxInit.ts",
+        "src/main/utils/sandboxDetector.ts",
+        "src/main/main.ts"
+      ],
+      "rationale": "Prevents startup crashes on Ubuntu 24.04+ (AppArmor userns restriction), unprivileged_userns_clone=0, missing SUID chrome-sandbox, and Linux kernel 7.x V8 sandbox cage incompatibilities.",
+      "boundary": "Side-effect module imported as line 1 of src/main/main.ts before ES import hoisting evaluates constants.ts.",
+      "keyInvariant": "isV8SandboxIncompatibleKernel() returns true on Linux kernel major >= 7 to prevent fatal v8_ArrayBuffer_NewBackingStore crashes from dbus-next and node-llama-cpp."
+    },
+    {
+      "id": "platform-adapters",
+      "name": "لایه انتزاع پلتفرم (PlatformAdapter)",
+      "files": [
+        "src/main/platform/PlatformAdapter.ts",
+        "src/main/platform/platformAdapterFactory.ts",
+        "src/main/platform/adapters/LinuxWaylandAdapter.ts",
+        "src/main/platform/adapters/LinuxX11Adapter.ts"
+      ],
+      "rationale": "Isolates OS and display-server specifics behind a cached singleton adapter so managers never scatter raw process.platform checks.",
+      "boundary": "Called by 28 inbound sites (per codebase-memory-mcp trace_path) spanning main boot, managers, windows, paths, and security.",
+      "keyInvariant": "On Linux, sets app.name, WM_CLASS (--class=gemini-desktop), and desktopName to 'gemini-desktop' so KDE/GNOME portals identify the app correctly."
+    },
+    {
+      "id": "wayland-dbus-hotkeys",
+      "name": "لایه میانبرهای سراسری Wayland و پورتال D-Bus",
+      "files": [
+        "src/main/utils/waylandDetector.ts",
+        "src/main/utils/dbusFallback.ts",
+        "src/main/managers/hotkeyManager.ts"
+      ],
+      "rationale": "Chromium's GlobalShortcutsPortal flag reports false positives on KDE Plasma 6; the author bypasses it with a direct XDG Desktop Portal GlobalShortcuts session via dbus-next.",
+      "boundary": "Dynamic import of dbus-next ensures Windows, macOS, X11, and Linux kernel 7+ never load the native transport.",
+      "keyInvariant": "X11 global hotkeys are explicitly disabled in LinuxX11Adapter; Wayland binds shortcuts in a single batch BindShortcuts call with XKB keysym conversion."
+    },
+    {
+      "id": "security-session-auth",
+      "name": "لایه امنیت، حذف هدرها و نشست اشتراکی OAuth",
+      "files": [
+        "src/main/utils/security.ts",
+        "src/main/utils/constants.ts",
+        "src/main/windows/authWindow.ts"
+      ],
+      "rationale": "Allows embedding gemini.google.com/app inside the React shell's iframe while keeping renderer contextIsolation=true and nodeIntegration=false.",
+      "boundary": "session.webRequest.onHeadersReceived strips X-Frame-Options and CSP frame-ancestors strictly for allowlisted Google/Gemini domains (plus localhost for tests).",
+      "keyInvariant": "AuthWindow shares Electron's defaultSession cookies with MainWindow and auto-closes when navigation returns to internal domain gemini.google.com; certificate errors are never bypassed."
+    },
+    {
+      "id": "native-managers-updates",
+      "name": "لایه مدیران بومی، سینی سیستم، بروزرسانی و LLM محلی",
+      "files": [
+        "src/main/managers/trayManager.ts",
+        "src/main/managers/updateManager.ts",
+        "src/main/managers/notificationManager.ts",
+        "src/main/managers/llmManager.ts"
+      ],
+      "rationale": "Provides desktop-native ergonomics (tray restore, libnotify hints, AppImage auto-update, optional local text prediction via node-llama-cpp).",
+      "boundary": "Dynamic import of electron-updater prevents headless Linux CI D-Bus hangs; node-llama-cpp uses Function('specifier', 'return import(specifier)') for ESM-in-CJS loading.",
+      "keyInvariant": "Auto-update is enabled on Linux ONLY when APPIMAGE env var is set; deb/rpm/tar.gz run in manual-update-only mode."
+    },
+    {
+      "id": "bridge-patch-surface",
+      "name": "سطح اتصال پچ خارجی (Preload + IPC + Injection)",
+      "files": [
+        "src/preload/preload.ts",
+        "src/shared/constants/ipc-channels.ts",
+        "src/main/managers/ipcManager.ts",
+        "src/main/managers/ipc/BaseIpcHandler.ts",
+        "src/main/utils/injectionScript.ts",
+        "src/main/ApplicationContext.ts"
+      ],
+      "rationale": "Clean architectural seams where external patches (such as a local bridge patch) attach without mutating core windowing or auth layers.",
+      "boundary": "All renderer-to-main traffic must pass through typed IPC_CHANNELS exposed via contextBridge.exposeInMainWorld('electronAPI', ...).",
+      "keyInvariant": "Zero raw ipcRenderer or Node.js modules are exposed to the renderer; all IPC handler classes extend BaseIpcHandler with register/initialize/unregister lifecycle."
+    }
+  ],
+  "domainFlows": [
+    {
+      "name": "Startup & Sandbox Guard",
+      "steps": [
+        "sandboxInit.ts (line 1 import)",
+        "sandboxDetector.ts checks AppArmor/userns/SUID",
+        "main.ts initializes PlatformAdapterFactory",
+        "ApplicationContext DI graph",
+        "app.whenReady() sets session security & IPC"
+      ]
+    },
+    {
+      "name": "Wayland Global Hotkey Binding",
+      "steps": [
+        "waylandDetector.ts reads XDG_SESSION_TYPE & XDG_CURRENT_DESKTOP",
+        "LinuxWaylandAdapter returns mode='wayland-dbus'",
+        "hotkeyManager calls dbusFallback.registerViaDBus()",
+        "isV8SandboxIncompatibleKernel() guard",
+        "Single XDG Portal CreateSession + BindShortcuts"
+      ]
+    },
+    {
+      "name": "Gemini Embed & OAuth Flow",
+      "steps": [
+        "security.ts strips X-Frame-Options & frame-ancestors",
+        "Renderer loads gemini.google.com/app inside iframe",
+        "Google Sign-In opens AuthWindow sharing defaultSession",
+        "did-navigate to gemini.google.com auto-closes AuthWindow"
+      ]
+    }
+  ],
+  "hardInvariants": [
+    "sandboxInit.ts MUST remain the first import in src/main/main.ts to beat ES module import hoisting.",
+    "Header stripping MUST stay scoped to allowlisted Google/Gemini domains (never wildcard).",
+    "electron-updater MUST be dynamically imported to prevent headless Linux D-Bus startup hangs.",
+    "node-llama-cpp and dbus-next MUST NOT load on Linux kernel major >= 7 due to V8 sandbox crash."
+  ],
+  "failureModes": [
+    {
+      "mode": "Startup crash on Ubuntu 24.04+ AppImage",
+      "mitigation": "sandboxDetector detects apparmor_restrict_unprivileged_userns=1 and appends --no-sandbox when SUID chrome-sandbox is absent."
+    },
+    {
+      "mode": "Linux kernel 7.x v8_ArrayBuffer_NewBackingStore crash",
+      "mitigation": "isV8SandboxIncompatibleKernel() blocks dbus-next and node-llama-cpp native addon loading."
+    },
+    {
+      "mode": "Silent false-positive global hotkeys on KDE Plasma 6",
+      "mitigation": "Chromium GlobalShortcutsPortal flag is intentionally left disabled; direct dbus-next XDG portal session is used instead."
+    },
+    {
+      "mode": "Headless Linux tray / D-Bus hang",
+      "mitigation": "Tray creation errors are caught as non-fatal warnings; electron-updater is imported dynamically after platform check."
+    }
+  ],
+  "onboardingTour": [
+    {
+      "step": 1,
+      "title": "واقعیت اصلی: کلاینت Electron بومی، نه پورت باینری ویندوز",
+      "file": "README.md",
+      "summary": "مخزن bwendell/gemini-desktop هیچ فایل اجرایی ویندوزی گوگل را استخراج یا تبدیل نمی‌کند. این پروژه یک کلاینت مستقل Electron 39 و React 19 است که نسخه‌ی وب جمینای را درون یک iframe بدون حاشیه نمایش می‌دهد."
+    },
+    {
+      "step": 2,
+      "title": "بسته‌بندی چهارگانه لینوکس با electron-builder",
+      "file": "config/electron-builder.config.cjs",
+      "summary": "اسکریپت ساخت، خروجی‌های Vite و TypeScript را به چهار فرمت AppImage، deb، rpm و tar.gz روی x64 تبدیل می‌کند و حدود ۶۷۷ مگابایت باینری اضافی node-llama-cpp را از پکیج لینوکس حذف می‌کند."
+    },
+    {
+      "step": 3,
+      "title": "اولین ایمپورت حیاتی: گارد سندباکس و کرنل ۷ به بالا",
+      "file": "src/main/utils/sandboxInit.ts",
+      "summary": "به‌دلیل بالا برده شدن import در ماژول‌های ES، تشخیص محدودیت‌های AppArmor اوبونتو ۲۴.۰۴، عدم وجود SUID روی chrome-sandbox و ناسازگاری کرنل ۷+ لینوکس با V8 Sandbox قبل از هر ماژول دیگری اجرا می‌شود."
+    },
+    {
+      "step": 4,
+      "title": "انتخاب آداپتور پلتفرم (Wayland در برابر X11)",
+      "file": "src/main/platform/platformAdapterFactory.ts",
+      "summary": "الگوی PlatformAdapter رفتارهای مختص سیستم‌عامل (نام برنامه، WM_CLASS، میانبرها، اعلان libnotify و قابلیت آپدیت خودکار) را در چهار کلاس مجزا ایزوله می‌کند."
+    },
+    {
+      "step": 5,
+      "title": "میانبرهای سراسری Wayland از طریق D-Bus مستقیم",
+      "file": "src/main/utils/dbusFallback.ts",
+      "summary": "چون پرچم Chromium GlobalShortcutsPortal در KDE Plasma 6 خطای مثبت کاذب می‌دهد، پروژه مستقیم با پورتال XDG از طریق dbus-next ارتباط می‌گیرد و کلیدها را به فرمت XKB تبدیل می‌کند."
+    },
+    {
+      "step": 6,
+      "title": "دور زدن محدودیت iframe و احراز هویت اشتراکی",
+      "file": "src/main/utils/security.ts",
+      "summary": "هدرهای X-Frame-Options و frame-ancestors صرفاً برای دامنه‌های مجاز گوگل/جمینای حذف می‌شوند و پنجره‌ی AuthWindow با اشتراک‌گذاری کوکی‌های defaultSession پس از ورود بسته می‌شود."
+    },
+    {
+      "step": 7,
+      "title": "سطح دقیق اتصال پچ خارجی (Bridge Patch Surface)",
+      "file": "src/shared/constants/ipc-channels.ts",
+      "summary": "هر پچ خارجی بدون دستکاری در پنجره‌ها یا احراز هویت می‌تواند به چهار نقطه متصل شود: IPC_CHANNELS، preload/preload.ts، رجیستری BaseIpcHandler در IpcManager و تزریقگر injectionScript.ts."
+    }
+  ]
+}
