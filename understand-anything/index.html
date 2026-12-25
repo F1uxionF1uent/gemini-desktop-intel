@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understand Anything · gemini-desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e2dfd7;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --badge-official-bg: #dcfce7;
+  --badge-official-fg: #166534;
+  --badge-custom-bg: #e0e7ff;
+  --badge-custom-fg: #3730a3;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --code-bg: #efede7;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-alt: #20242e;
+  --text: #eceef2;
+  --muted: #9ca3af;
+  --border: #2a2f3a;
+  --accent: #2dd4bf;
+  --accent-soft: #132c2a;
+  --badge-official-bg: #143625;
+  --badge-official-fg: #86efac;
+  --badge-custom-bg: #1e2442;
+  --badge-custom-fg: #a5b4fc;
+  --warn-bg: #3b2a10;
+  --warn-fg: #fcd34d;
+  --code-bg: #232732;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "IRANSans", system-ui, -apple-system, sans-serif;
+  line-height: 1.78;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+.container {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  padding-block: 24px 88px;
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+.eyebrow {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.theme-toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle svg { inline-size: 20px; block-size: 20px; }
+h1 {
+  font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+  line-height: 1.35;
+  margin-block: 0 12px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.2rem;
+  margin-block: 32px 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+h3 {
+  font-size: 1.03rem;
+  margin-block: 0 6px;
+  font-weight: 700;
+}
+p { margin-block: 0 14px; color: var(--text); }
+.lead { color: var(--muted); font-size: 0.98rem; }
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block: 18px 24px;
+}
+.callout p:last-child { margin-block-end: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block-end: 14px;
+  box-shadow: var(--shadow);
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.card-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.badge-official { background: var(--badge-official-bg); color: var(--badge-official-fg); }
+.badge-custom { background: var(--badge-custom-bg); color: var(--badge-custom-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 18px;
+}
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+ul.clean {
+  margin-block: 8px 16px;
+  padding-inline-start: 20px;
+}
+ul.clean li { margin-block-end: 8px; }
+.scroll-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  max-width: 100%;
+}
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+.ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ext-btn:hover { border-color: var(--accent); color: var(--accent); }
+.back-hub-btn {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+[data-theme="dark"] .back-hub-btn { color: #0b1414; }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px 18px;
+}
+.search-input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.filter-btn {
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="dark"] .filter-btn.active { color: #0b1414; }
+footer {
+  margin-block-start: 40px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="eyebrow">Understand Anything · نمای فارسی RTL</div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر تم روشن و تاریک"></button>
+    </header>
+    
+<h1>گراف دانش معنایی Understand Anything</h1>
+<p class="lead">نسخه‌ی فارسی‌سازی‌شده‌ی فایل <code>knowledge-graph.json</code> (آینه‌شده در <code>.ua/</code> و <code>understand-anything/</code>) شامل ۷ لایه‌ی معماری، قوانین سخت، حالت‌های شکست و تور ۷مرحله‌ای.</p>
+
+<h2>تور ۷مرحله‌ای درک پورت لینوکس</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 1: واقعیت اصلی: کلاینت Electron بومی، نه پورت باینری ویندوز</h3>
+        <code>README.md</code>
+      </div>
+      <p>مخزن bwendell/gemini-desktop هیچ فایل اجرایی ویندوزی گوگل را استخراج یا تبدیل نمی‌کند. این پروژه یک کلاینت مستقل Electron 39 و React 19 است که نسخه‌ی وب جمینای را درون یک iframe بدون حاشیه نمایش می‌دهد.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 2: بسته‌بندی چهارگانه لینوکس با electron-builder</h3>
+        <code>config/electron-builder.config.cjs</code>
+      </div>
+      <p>اسکریپت ساخت، خروجی‌های Vite و TypeScript را به چهار فرمت AppImage، deb، rpm و tar.gz روی x64 تبدیل می‌کند و حدود ۶۷۷ مگابایت باینری اضافی node-llama-cpp را از پکیج لینوکس حذف می‌کند.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 3: اولین ایمپورت حیاتی: گارد سندباکس و کرنل ۷ به بالا</h3>
+        <code>src/main/utils/sandboxInit.ts</code>
+      </div>
+      <p>به‌دلیل بالا برده شدن import در ماژول‌های ES، تشخیص محدودیت‌های AppArmor اوبونتو ۲۴.۰۴، عدم وجود SUID روی chrome-sandbox و ناسازگاری کرنل ۷+ لینوکس با V8 Sandbox قبل از هر ماژول دیگری اجرا می‌شود.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 4: انتخاب آداپتور پلتفرم (Wayland در برابر X11)</h3>
+        <code>src/main/platform/platformAdapterFactory.ts</code>
+      </div>
+      <p>الگوی PlatformAdapter رفتارهای مختص سیستم‌عامل (نام برنامه، WM_CLASS، میانبرها، اعلان libnotify و قابلیت آپدیت خودکار) را در چهار کلاس مجزا ایزوله می‌کند.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 5: میانبرهای سراسری Wayland از طریق D-Bus مستقیم</h3>
+        <code>src/main/utils/dbusFallback.ts</code>
+      </div>
+      <p>چون پرچم Chromium GlobalShortcutsPortal در KDE Plasma 6 خطای مثبت کاذب می‌دهد، پروژه مستقیم با پورتال XDG از طریق dbus-next ارتباط می‌گیرد و کلیدها را به فرمت XKB تبدیل می‌کند.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 6: دور زدن محدودیت iframe و احراز هویت اشتراکی</h3>
+        <code>src/main/utils/security.ts</code>
+      </div>
+      <p>هدرهای X-Frame-Options و frame-ancestors صرفاً برای دامنه‌های مجاز گوگل/جمینای حذف می‌شوند و پنجره‌ی AuthWindow با اشتراک‌گذاری کوکی‌های defaultSession پس از ورود بسته می‌شود.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>گام 7: سطح دقیق اتصال پچ خارجی (Bridge Patch Surface)</h3>
+        <code>src/shared/constants/ipc-channels.ts</code>
+      </div>
+      <p>هر پچ خارجی بدون دستکاری در پنجره‌ها یا احراز هویت می‌تواند به چهار نقطه متصل شود: IPC_CHANNELS، preload/preload.ts، رجیستری BaseIpcHandler در IpcManager و تزریقگر injectionScript.ts.</p>
+    </div>
+
+<h2>لایه‌های هفت‌گانه‌ی معماری</h2>
+
+    <div class="card">
+      <h3>لایه بسته‌بندی لینوکس و پایپ‌لاین CI</h3>
+      <p><strong>چرا وجود دارد:</strong> Builds native x64 Linux artifacts (AppImage, deb, rpm, tar.gz) directly from Vite frontend + TypeScript Electron main output using electron-builder 26.8.1.</p>
+      <p><strong>مرز:</strong> Produces packaged release/ artifacts; excludes ~677MB of non-target node-llama-cpp platform binaries while unpacking native .node files from asar.</p>
+      <p><strong>قانون کلیدی:</strong> npmRebuild is true on Linux (required for dbus-next/usocket) and false on Windows to avoid cross-platform rebuild failures.</p>
+      <p><code>config/electron-builder.config.cjs</code> <code>package.json</code> <code>.github/workflows/_build.yml</code> <code>.github/workflows/_release.yml</code></p>
+    </div>
+    <div class="card">
+      <h3>لایه راه‌اندازی زودهنگام و گارد سندباکس لینوکس</h3>
+      <p><strong>چرا وجود دارد:</strong> Prevents startup crashes on Ubuntu 24.04+ (AppArmor userns restriction), unprivileged_userns_clone=0, missing SUID chrome-sandbox, and Linux kernel 7.x V8 sandbox cage incompatibilities.</p>
+      <p><strong>مرز:</strong> Side-effect module imported as line 1 of src/main/main.ts before ES import hoisting evaluates constants.ts.</p>
+      <p><strong>قانون کلیدی:</strong> isV8SandboxIncompatibleKernel() returns true on Linux kernel major &gt;= 7 to prevent fatal v8_ArrayBuffer_NewBackingStore crashes from dbus-next and node-llama-cpp.</p>
+      <p><code>src/main/utils/sandboxInit.ts</code> <code>src/main/utils/sandboxDetector.ts</code> <code>src/main/main.ts</code></p>
+    </div>
+    <div class="card">
+      <h3>لایه انتزاع پلتفرم (PlatformAdapter)</h3>
+      <p><strong>چرا وجود دارد:</strong> Isolates OS and display-server specifics behind a cached singleton adapter so managers never scatter raw process.platform checks.</p>
+      <p><strong>مرز:</strong> Called by 28 inbound sites (per codebase-memory-mcp trace_path) spanning main boot, managers, windows, paths, and security.</p>
+      <p><strong>قانون کلیدی:</strong> On Linux, sets app.name, WM_CLASS (--class=gemini-desktop), and desktopName to &#x27;gemini-desktop&#x27; so KDE/GNOME portals identify the app correctly.</p>
+      <p><code>src/main/platform/PlatformAdapter.ts</code> <code>src/main/platform/platformAdapterFactory.ts</code> <code>src/main/platform/adapters/LinuxWaylandAdapter.ts</code> <code>src/main/platform/adapters/LinuxX11Adapter.ts</code></p>
+    </div>
+    <div class="card">
+      <h3>لایه میانبرهای سراسری Wayland و پورتال D-Bus</h3>
+      <p><strong>چرا وجود دارد:</strong> Chromium&#x27;s GlobalShortcutsPortal flag reports false positives on KDE Plasma 6; the author bypasses it with a direct XDG Desktop Portal GlobalShortcuts session via dbus-next.</p>
+      <p><strong>مرز:</strong> Dynamic import of dbus-next ensures Windows, macOS, X11, and Linux kernel 7+ never load the native transport.</p>
+      <p><strong>قانون کلیدی:</strong> X11 global hotkeys are explicitly disabled in LinuxX11Adapter; Wayland binds shortcuts in a single batch BindShortcuts call with XKB keysym conversion.</p>
+      <p><code>src/main/utils/waylandDetector.ts</code> <code>src/main/utils/dbusFallback.ts</code> <code>src/main/managers/hotkeyManager.ts</code></p>
+    </div>
+    <div class="card">
+      <h3>لایه امنیت، حذف هدرها و نشست اشتراکی OAuth</h3>
+      <p><strong>چرا وجود دارد:</strong> Allows embedding gemini.google.com/app inside the React shell&#x27;s iframe while keeping renderer contextIsolation=true and nodeIntegration=false.</p>
+      <p><strong>مرز:</strong> session.webRequest.onHeadersReceived strips X-Frame-Options and CSP frame-ancestors strictly for allowlisted Google/Gemini domains (plus localhost for tests).</p>
+      <p><strong>قانون کلیدی:</strong> AuthWindow shares Electron&#x27;s defaultSession cookies with MainWindow and auto-closes when navigation returns to internal domain gemini.google.com; certificate errors are never bypassed.</p>
+      <p><code>src/main/utils/security.ts</code> <code>src/main/utils/constants.ts</code> <code>src/main/windows/authWindow.ts</code></p>
+    </div>
+    <div class="card">
+      <h3>لایه مدیران بومی، سینی سیستم، بروزرسانی و LLM محلی</h3>
+      <p><strong>چرا وجود دارد:</strong> Provides desktop-native ergonomics (tray restore, libnotify hints, AppImage auto-update, optional local text prediction via node-llama-cpp).</p>
+      <p><strong>مرز:</strong> Dynamic import of electron-updater prevents headless Linux CI D-Bus hangs; node-llama-cpp uses Function(&#x27;specifier&#x27;, &#x27;return import(specifier)&#x27;) for ESM-in-CJS loading.</p>
+      <p><strong>قانون کلیدی:</strong> Auto-update is enabled on Linux ONLY when APPIMAGE env var is set; deb/rpm/tar.gz run in manual-update-only mode.</p>
+      <p><code>src/main/managers/trayManager.ts</code> <code>src/main/managers/updateManager.ts</code> <code>src/main/managers/notificationManager.ts</code> <code>src/main/managers/llmManager.ts</code></p>
+    </div>
+    <div class="card">
+      <h3>سطح اتصال پچ خارجی (Preload + IPC + Injection)</h3>
+      <p><strong>چرا وجود دارد:</strong> Clean architectural seams where external patches (such as a local bridge patch) attach without mutating core windowing or auth layers.</p>
+      <p><strong>مرز:</strong> All renderer-to-main traffic must pass through typed IPC_CHANNELS exposed via contextBridge.exposeInMainWorld(&#x27;electronAPI&#x27;, ...).</p>
+      <p><strong>قانون کلیدی:</strong> Zero raw ipcRenderer or Node.js modules are exposed to the renderer; all IPC handler classes extend BaseIpcHandler with register/initialize/unregister lifecycle.</p>
+      <p><code>src/preload/preload.ts</code> <code>src/shared/constants/ipc-channels.ts</code> <code>src/main/managers/ipcManager.ts</code> <code>src/main/managers/ipc/BaseIpcHandler.ts</code> <code>src/main/utils/injectionScript.ts</code> <code>src/main/ApplicationContext.ts</code></p>
+    </div>
+
+<h2>حالت‌های شکست و راهکارهای دفاعی</h2>
+<ul class="clean"><li><strong>Startup crash on Ubuntu 24.04+ AppImage:</strong> sandboxDetector detects apparmor_restrict_unprivileged_userns=1 and appends --no-sandbox when SUID chrome-sandbox is absent.</li><li><strong>Linux kernel 7.x v8_ArrayBuffer_NewBackingStore crash:</strong> isV8SandboxIncompatibleKernel() blocks dbus-next and node-llama-cpp native addon loading.</li><li><strong>Silent false-positive global hotkeys on KDE Plasma 6:</strong> Chromium GlobalShortcutsPortal flag is intentionally left disabled; direct dbus-next XDG portal session is used instead.</li><li><strong>Headless Linux tray / D-Bus hang:</strong> Tray creation errors are caught as non-fatal warnings; electron-updater is imported dynamically after platform check.</li></ul>
+
+<h2>اجرای محلی داشبورد تعاملی Vite</h2>
+<div class="scroll-box">pnpm install
+pnpm --filter @understand-anything/core build
+GRAPH_DIR=.ua pnpm dev:dashboard</div>
+
+    <footer>
+      تهیه‌شده از سورس بالادستی <code>bwendell/gemini-desktop</code> در کامیت <code>6dae4a7e</code> (بدون دستکاری در فورک تمیز و بدون کدهای پچ پل).
+    </footer>
+  </main>
+  <a class="back-hub-btn" href="../index.html" aria-label="بازگشت به هاب اصلی">→ بازگشت به هاب</a>
+  
+<script>
+(function() {
+  const key = 'gd-intel-theme';
+  const saved = localStorage.getItem(key);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initial);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function render(t) { btn.innerHTML = t === 'dark' ? sunIcon : moonIcon; }
+  render(initial);
+  btn.addEventListener('click', function() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(key, next);
+    render(next);
+  });
+})();
+</script>
+
+</body>
+</html>
