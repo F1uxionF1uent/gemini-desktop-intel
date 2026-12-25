@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "43409265-f119-44ce-a74a-a65d5b8ec798",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/working_dir/c_097bf5a81629407a/intel/archify/ir.json",
+  "output": "/working_dir/c_097bf5a81629407a/intel/archify/index.html",
+  "specification": {
+    "sha256": "8c493bcae9d360deed26585c69164cf8ade5c4ef8b3ab405b5f96e314a5b8bf2",
+    "bytes": 7423
+  },
+  "artifact": {
+    "sha256": "8699b03e190ebcf90e8cb478a11c40bfbc156864bb150973b69d532db6a8cdd4",
+    "bytes": 1236568
+  }
+}
