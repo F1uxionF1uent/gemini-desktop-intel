@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هاب تحلیل gemini-desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e2dfd7;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --badge-official-bg: #dcfce7;
+  --badge-official-fg: #166534;
+  --badge-custom-bg: #e0e7ff;
+  --badge-custom-fg: #3730a3;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --code-bg: #efede7;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-alt: #20242e;
+  --text: #eceef2;
+  --muted: #9ca3af;
+  --border: #2a2f3a;
+  --accent: #2dd4bf;
+  --accent-soft: #132c2a;
+  --badge-official-bg: #143625;
+  --badge-official-fg: #86efac;
+  --badge-custom-bg: #1e2442;
+  --badge-custom-fg: #a5b4fc;
+  --warn-bg: #3b2a10;
+  --warn-fg: #fcd34d;
+  --code-bg: #232732;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "IRANSans", system-ui, -apple-system, sans-serif;
+  line-height: 1.78;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+.container {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  padding-block: 24px 88px;
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+.eyebrow {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.theme-toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle svg { inline-size: 20px; block-size: 20px; }
+h1 {
+  font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+  line-height: 1.35;
+  margin-block: 0 12px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.2rem;
+  margin-block: 32px 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+h3 {
+  font-size: 1.03rem;
+  margin-block: 0 6px;
+  font-weight: 700;
+}
+p { margin-block: 0 14px; color: var(--text); }
+.lead { color: var(--muted); font-size: 0.98rem; }
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block: 18px 24px;
+}
+.callout p:last-child { margin-block-end: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block-end: 14px;
+  box-shadow: var(--shadow);
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.card-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.badge-official { background: var(--badge-official-bg); color: var(--badge-official-fg); }
+.badge-custom { background: var(--badge-custom-bg); color: var(--badge-custom-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 18px;
+}
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+ul.clean {
+  margin-block: 8px 16px;
+  padding-inline-start: 20px;
+}
+ul.clean li { margin-block-end: 8px; }
+.scroll-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  max-width: 100%;
+}
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+.ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ext-btn:hover { border-color: var(--accent); color: var(--accent); }
+.back-hub-btn {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+[data-theme="dark"] .back-hub-btn { color: #0b1414; }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px 18px;
+}
+.search-input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.filter-btn {
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="dark"] .filter-btn.active { color: #0b1414; }
+footer {
+  margin-block-start: 40px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="eyebrow">bwendell/gemini-desktop · 6dae4a7e</div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر تم روشن و تاریک"></button>
+    </header>
+    
+<h1>هاب تحلیل کدبیس جمینای دسکتاپ روی لینوکس</h1>
+<p class="lead">بررسی دقیق نسخه‌ی بالادستی <code>bwendell/gemini-desktop</code> (نسخه <code>0.12.1</code>، مجوز <code>MIT</code>، در کامیت <code>6dae4a7e</code>) پیش از هرگونه پچ خارجی.</p>
+
+<div class="meta-row">
+  <span class="pill">۶۴۹ فایل کل مخزن</span>
+  <span class="pill">۲٬۴۷۲ گره Graphify</span>
+  <span class="pill">۵٬۵۱۷ گره CBM</span>
+  <span class="pill">۱۸ حافظه‌ی Mem0</span>
+</div>
+
+<div class="callout">
+  <p><strong>نکته‌ی کلیدی:</strong> مخزن <code>bwendell/gemini-desktop</code> هیچ فایل اجرایی ویندوزی گوگل را استخراج، مهندسی معکوس یا بازبسته‌بندی نمی‌کند. این پروژه یک کلاینت مستقل با <code>Electron 39</code> و <code>React 19</code> است که نسخه‌ی وب <code>https://gemini.google.com/app</code> را درون یک <code>iframe</code> بدون حاشیه بارگذاری می‌کند و هدرهای <code>X-Frame-Options</code> و <code>frame-ancestors</code> را فقط برای دامنه‌های مجاز گوگل برمی‌دارد.</p>
+</div>
+
+<h2>داشبوردهای تحلیلی این هاب</h2>
+
+<a class="card card-link" href="archify/index.html">
+  <div class="card-head">
+    <h3>نمودار معماری تعاملی Archify</h3>
+    <span class="badge badge-official">خروجی رسمی CLI</span>
+  </div>
+  <p class="lead">کامپایل‌شده با ابزار رسمی <code>tt-a1i/archify</code> (۹ از ۹ بررسی گذشت، صفر خطا و صفر هشدار). مرزهای پردازش اصلی، پورتال Wayland، حذف هدرها و سطح اتصال پچ خارجی.</p>
+</a>
+
+<a class="card card-link" href="graphify/graph.html">
+  <div class="card-head">
+    <h3>گراف کد و معنایی Graphify</h3>
+    <span class="badge badge-official">خروجی رسمی AST + معنایی</span>
+  </div>
+  <p class="lead">۲٬۴۷۲ گره و ۵٬۰۵۶ یال (۴٬۷۴۶ یال <code>EXTRACTED</code> و ۳۱۰ یال <code>INFERRED</code>) در ۱۳۳ جامعه، شامل گره‌های مفهومی بسته‌بندی لینوکس و سطح پچ.</p>
+</a>
+
+<a class="card card-link" href="understand-anything/index.html">
+  <div class="card-head">
+    <h3>راهنمای لایه‌ای و تور Understand Anything</h3>
+    <span class="badge badge-custom">نمای فارسی RTL + فایل <code>.ua/</code></span>
+  </div>
+  <p class="lead">تحلیل ۷ لایه‌ی معماری، قوانین سخت، حالت‌های شکست، تور ۷مرحله‌ای ورود به کدبیس و دستور اجرای محلی داشبورد رسمی Vite.</p>
+</a>
+
+<a class="card card-link" href="codebase-memory/index.html">
+  <div class="card-head">
+    <h3>شاخص ساختاری و نقاط داغ codebase-memory-mcp</h3>
+    <span class="badge badge-custom">نمای فارسی RTL از باینری <code>0.13.0</code></span>
+  </div>
+  <p class="lead">نمایه کامل ۶۶۰ فایل (۵٬۵۱۷ گره، ۱۸٬۰۰۷ یال)، رتبه‌بندی نقاط داغ و ردگیری واقعی ۲۸ فراخوانی‌کننده‌ی <code>getPlatformAdapter</code>.</p>
+</a>
+
+<a class="card card-link" href="mem0/index.html">
+  <div class="card-head">
+    <h3>حافظه‌های اتمی Mem0 (محلی + ابری)</h3>
+    <span class="badge badge-custom">نمای قابل جستجو (SQLite + Cloud)</span>
+  </div>
+  <p class="lead">۱۸ واقعیت اتمی تاییدشده با هم‌ترازی کامل <code>memories.json</code> و <code>mem0_local.db</code>، همگام‌سازی‌شده در Mem0 Cloud تحت شناسه <code>gemini-desktop-repo</code>.</p>
+</a>
+
+<h2>نویسنده‌ی اصلی چطور جمینای را روی لینوکس اجرا کرد؟</h2>
+<ul class="clean">
+  <li><strong>بسته‌بندی لینوکس:</strong> فایل <code>config/electron-builder.config.cjs</code> خروجی‌های <code>Vite</code> و <code>TypeScript</code> را به چهار پکیج <code>AppImage</code>، <code>deb</code>، <code>rpm</code> و <code>tar.gz</code> تبدیل می‌کند. روی لینوکس <code>npmRebuild</code> فعال است (برای وابستگی‌های بومی <code>dbus-next/usocket</code>) و حدود ۶۷۷ مگابایت باینری بی‌ربط <code>node-llama-cpp</code> حذف می‌شود.</li>
+  <li><strong>گارد سندباکس پیش از Hoisting:</strong> فایل <code>src/main/utils/sandboxInit.ts</code> اولین خط ایمپورت در <code>src/main/main.ts</code> است تا محدودیت <code>AppArmor</code> در اوبونتو ۲۴.۰۴، نبود <code>SUID</code> روی <code>chrome-sandbox</code> و کرش <code>V8 Sandbox</code> در کرنل ۷+ لینوکس را قبل از ارزیابی <code>constants.ts</code> مهار کند.</li>
+  <li><strong>آداپتورهای پلتفرم:</strong> کلاس‌های <code>LinuxWaylandAdapter</code> و <code>LinuxX11Adapter</code> نام برنامه، <code>WM_CLASS</code> و راهنمای <code>libnotify</code> را تنظیم می‌کنند. نشانگر آیکون (badge) روی لینوکس پشتیبانی نمی‌شود.</li>
+  <li><strong>میانبرهای سراسری Wayland در برابر X11:</strong> در Wayland به‌جای پرچم پرخطای کرومیوم در KDE Plasma 6، از طریق <code>dbus-next</code> مستقیماً به پورتال <code>org.freedesktop.portal.GlobalShortcuts</code> متصل می‌شود. در X11 میانبرهای سراسری غیرفعال هستند.</li>
+  <li><strong>احراز هویت و بروزرسانی:</strong> پنجره‌ی <code>AuthWindow</code> کوکی‌های نشست اشتراکی <code>defaultSession</code> را نگه می‌دارد و پس از بازگشت به <code>gemini.google.com</code> بسته می‌شود. آپدیت خودکار روی لینوکس فقط وقتی متغیر <code>APPIMAGE</code> ست باشد فعال است؛ بسته‌های <code>deb</code>، <code>rpm</code> و <code>tar.gz</code> در حالت اطلاع‌رسانی دستی کار می‌کنند.</li>
+</ul>
+
+<h2>سطح دقیق اتصال پچ خارجی (Bridge Patch Surface)</h2>
+<p>یک پچ خارجی مثل پچ پل ارتباطی بدون دست زدن به پنجره‌سازی، احراز هویت یا گارد سندباکس، دقیقاً به این نقاط تمیز متصل می‌شود:</p>
+<ul class="clean">
+  <li>ثابت‌های کانال IPC در <code>src/shared/constants/ipc-channels.ts</code></li>
+  <li>پل امن رندرر در <code>src/preload/preload.ts</code> از طریق <code>contextBridge.exposeInMainWorld('electronAPI', ...)</code></li>
+  <li>رجیستری هندلرها در <code>src/main/managers/ipcManager.ts</code> (الگوی <code>BaseIpcHandler</code> با ۱۵ هندلر دامنه)</li>
+  <li>ظرف تزریق وابستگی در <code>src/main/ApplicationContext.ts</code> و تزریقگر <code>src/main/utils/injectionScript.ts</code></li>
+</ul>
+
+<h2>منابع عمومی تاییدشده (بدون نیاز به ورود)</h2>
+<div class="ext-links">
+  <a class="ext-btn" href="https://deepwiki.com/bwendell/gemini-desktop" target="_blank" rel="noopener">DeepWiki</a>
+  <a class="ext-btn" href="https://codewiki.google/github.com/bwendell/gemini-desktop" target="_blank" rel="noopener">Google Code Wiki</a>
+  <a class="ext-btn" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">Mem0 Cloud Dashboard</a>
+  <a class="ext-btn" href="https://github.com/bwendell/gemini-desktop" target="_blank" rel="noopener">مخزن بالادستی</a>
+</div>
+
+    <footer>
+      تهیه‌شده از سورس بالادستی <code>bwendell/gemini-desktop</code> در کامیت <code>6dae4a7e</code> (بدون دستکاری در فورک تمیز و بدون کدهای پچ پل).
+    </footer>
+  </main>
+  
+  
+<script>
+(function() {
+  const key = 'gd-intel-theme';
+  const saved = localStorage.getItem(key);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initial);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function render(t) { btn.innerHTML = t === 'dark' ? sunIcon : moonIcon; }
+  render(initial);
+  btn.addEventListener('click', function() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(key, next);
+    render(next);
+  });
+})();
+</script>
+
+</body>
+</html>
