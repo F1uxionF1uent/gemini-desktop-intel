@@ -1,0 +1,65 @@
+project: working_dir-c_097bf5a81629407a-upstream-repo
+total_nodes: 5517
+total_edges: 18007
+edge_types: 24  (cols: type count)
+  USAGE 5923
+  DEFINES 4731
+  CALLS 2600
+  IMPORTS 1959
+  DEFINES_METHOD 953
+  CONTAINS_FILE 654
+  MENTIONS 371
+  REFERENCES_FILE 191
+  CONFIGURES 123
+  WRITES 115
+  CONTAINS_FOLDER 80
+  SIMILAR_TO 80
+  SEMANTICALLY_RELATED 61
+  INHERITS 31
+  TESTS_FILE 29
+  RAISES 28
+  SPAWNS 22
+  OVERRIDE 21
+  TESTS 17
+  IMPLEMENTS 9
+  CALL_REFERENCE 3
+  HTTP_CALLS 3
+  LISTENS_ON 2
+  HAS_BRANCH 1
+hotspots: 10  (cols: qn fan_in)
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.ipc.BaseIpcHandler.BaseIpcHandler.handleError 34
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.logger.createLogger 17
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.getPlatformAdapter 16
+  working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.utils.logger.createRendererLogger 13
+  working_dir-c_097bf5a81629407a-upstream-repo.src.preload.createSubscription.createSubscription 12
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.types.tabs.getTabFrameName 11
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.utils.releaseNotes.getReleaseNotesUrl 9
+  working_dir-c_097bf5a81629407a-upstream-repo.src.shared.types.hotkeys.isGlobalHotkey 8
+  working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.context.ToastContext.useToast 8
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.ipc.BaseIpcHandler.BaseIpcHandler.broadcastToAllWindows 7
+boundaries: 10  (cols: from to calls)
+  e2e shared 51
+  main shared 11
+  unit main 9
+  renderer preload 9
+  unit renderer 8
+  e2e renderer 8
+  main coordinated 7
+  renderer main 6
+  coordinated helpers 5
+  unit helpers 4
+layers: 13  (cols: name layer reason)
+  - api "has HTTP route definitions"
+  com/favicon api "has HTTP route definitions"
+  coordinated core "high fan-in (7 in, 5 out)"
+  dbus-hotkey-test internal "fan-in=0, fan-out=0"
+  e2e entry "only outbound calls"
+  github api "has HTTP route definitions"
+  helpers core "high fan-in (9 in, 0 out)"
+  main internal "fan-in=15, fan-out=18"
+  preload core "high fan-in (9 in, 0 out)"
+  renderer core "high fan-in (16 in, 15 out)"
+  shared core "high fan-in (62 in, 0 out)"
+  unit entry "only outbound calls"
+  wdio internal "fan-in=0, fan-out=0"
+
