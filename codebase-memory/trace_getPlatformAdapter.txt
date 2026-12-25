@@ -1,0 +1,51 @@
+function: working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.getPlatformAdapter
+direction: inbound
+self_recursive: false
+recursive: false
+self_call_policy: omitted
+callers_total: 28
+callers_total_relation: unknown
+callers: 28  (rows: name hop; qn = group prefix empty ? name : prefix + "." + name; "" marks empty prefix)
+working_dir-c_097bf5a81629407a-upstream-repo.src.main:
+  main 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.badgeManager.BadgeManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.hotkeyManager.HotkeyManager:
+  _registerViaDBusDirect 1
+  _requestWaylandRegistration 2
+  getPlatformHotkeyStatus 1
+  registerShortcuts 1
+  setEnabled 2
+  setIndividualEnabled 1
+  updateAllSettings 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.menuManager.MenuManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.notificationManager.NotificationManager:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.trayManager.TrayManager:
+  createTray 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.updateManager.UpdateManager:
+  constructor 2
+  devMockEnv 3
+  devMockPlatform 3
+  devReevaluate 2
+  getAdapterForUpdateChecks 1
+  shouldDisableUpdates 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.paths:
+  getIconPath 1
+  getTrayIconPath 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.security:
+  setupMediaPermissions 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.windows.authWindow.AuthWindow:
+  constructor 2
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.windows.mainWindow.MainWindow:
+  constructor 1
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.AutoUpdateToggle:
+  AutoUpdateToggle 3
+  loadState 3
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.IndividualHotkeyToggles:
+  IndividualHotkeyToggles 3
+working_dir-c_097bf5a81629407a-upstream-repo.src.renderer.components.options.NotificationSettings:
+  NotificationSettings 3
+  loadState 3
+
