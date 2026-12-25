@@ -1,0 +1,98 @@
+{
+  "user_id": "gemini-desktop-repo",
+  "repository": "bwendell/gemini-desktop",
+  "target_sha": "6dae4a7e88fba61a4e17aa3a58902c7a2c4f779e",
+  "count": 18,
+  "memories": [
+    {
+      "id": "gd-01",
+      "category": "architecture",
+      "text": "bwendell/gemini-desktop (v0.12.1, MIT, commit 6dae4a7e) is NOT a port of Google's Windows .exe binary; it is a cross-platform Electron 39 + React 19 + TypeScript 5.9 desktop wrapper embedding https://gemini.google.com/app inside a frameless iframe."
+    },
+    {
+      "id": "gd-02",
+      "category": "status",
+      "text": "Upstream bwendell/gemini-desktop is marked on hiatus / not actively maintained as of July 2026 (issue #389), with zero telemetry and MIT license."
+    },
+    {
+      "id": "gd-03",
+      "category": "packaging",
+      "text": "config/electron-builder.config.cjs packages Linux x64 as AppImage, deb, rpm, and tar.gz using electron-builder 26.8.1 with executableName 'gemini-desktop' and appId 'com.benwendell.gemini-desktop'."
+    },
+    {
+      "id": "gd-04",
+      "category": "packaging",
+      "text": "Linux builds set npmRebuild=true (needed for dbus-next/usocket native deps) while Windows builds set npmRebuild=false; ~677MB of non-target @node-llama-cpp binaries are excluded and .node files are unpacked via asarUnpack."
+    },
+    {
+      "id": "gd-05",
+      "category": "packaging",
+      "text": "Debian package dependencies declared in config/electron-builder.config.cjs are libnotify4, libxtst6, libnss3, and libasound2, with recommends libayatana-appindicator3-1."
+    },
+    {
+      "id": "gd-06",
+      "category": "sandbox",
+      "text": "src/main/utils/sandboxInit.ts MUST be the very first import in src/main/main.ts to run before ES module import hoisting evaluates BASE_WEB_PREFERENCES in constants.ts."
+    },
+    {
+      "id": "gd-07",
+      "category": "sandbox",
+      "text": "src/main/utils/sandboxDetector.ts detects Ubuntu 24.04+ AppArmor unprivileged userns restriction (/proc/sys/kernel/apparmor_restrict_unprivileged_userns), unprivileged_userns_clone=0, and missing SUID chrome-sandbox before appending --no-sandbox."
+    },
+    {
+      "id": "gd-08",
+      "category": "sandbox",
+      "text": "V8_SANDBOX_INCOMPATIBLE_KERNEL_MAJOR is set to 7 in sandboxDetector.ts: on Linux kernel 7.x+, dbus-next and node-llama-cpp are blocked from loading to avoid fatal v8_ArrayBuffer_NewBackingStore startup crashes."
+    },
+    {
+      "id": "gd-09",
+      "category": "platform",
+      "text": "src/main/platform/platformAdapterFactory.ts selects a cached PlatformAdapter singleton: LinuxWaylandAdapter, LinuxX11Adapter, WindowsAdapter, or MacAdapter."
+    },
+    {
+      "id": "gd-10",
+      "category": "platform",
+      "text": "Both Linux adapters set app.setName('gemini-desktop'), --class=gemini-desktop (WM_CLASS/app_id), and desktopName='gemini-desktop'; native dock/taskbar badges return false on Linux."
+    },
+    {
+      "id": "gd-11",
+      "category": "wayland",
+      "text": "src/main/utils/waylandDetector.ts detects XDG_SESSION_TYPE=wayland, DEs (kde, gnome, hyprland, sway, cosmic, deepin), and D-Bus session bus availability."
+    },
+    {
+      "id": "gd-12",
+      "category": "wayland",
+      "text": "LinuxWaylandAdapter intentionally avoids Chromium's GlobalShortcutsPortal flag (false positives on KDE Plasma 6) and routes hotkeys through src/main/utils/dbusFallback.ts using dynamically imported dbus-next and XDG Desktop Portal GlobalShortcuts."
+    },
+    {
+      "id": "gd-13",
+      "category": "x11",
+      "text": "LinuxX11Adapter disables global hotkeys entirely (mode='disabled') because Electron's globalShortcut API is not used for X11 in this repo."
+    },
+    {
+      "id": "gd-14",
+      "category": "security",
+      "text": "src/main/utils/security.ts strips X-Frame-Options and CSP frame-ancestors strictly on allowlisted Google/Gemini domains (plus localhost for tests) and blocks webview creation via will-attach-webview."
+    },
+    {
+      "id": "gd-15",
+      "category": "auth",
+      "text": "src/main/windows/authWindow.ts opens Google OAuth using the shared Electron defaultSession cookie jar, denies certificate errors in production, and auto-closes upon navigating back to gemini.google.com."
+    },
+    {
+      "id": "gd-16",
+      "category": "updates",
+      "text": "src/main/managers/updateManager.ts dynamically imports electron-updater to prevent headless Linux CI D-Bus hangs; on Linux, auto-update is enabled ONLY when process.env.APPIMAGE is set (deb/rpm/tar.gz use manual-update-only mode)."
+    },
+    {
+      "id": "gd-17",
+      "category": "patch-surface",
+      "text": "The cleanest external bridge patch surface consists of src/shared/constants/ipc-channels.ts, src/preload/preload.ts (contextBridge window.electronAPI), src/main/managers/ipcManager.ts (BaseIpcHandler registry), src/main/ApplicationContext.ts, and src/main/utils/injectionScript.ts."
+    },
+    {
+      "id": "gd-18",
+      "category": "hotspots",
+      "text": "codebase-memory-mcp 0.13.0 indexed 660 files (5,517 nodes, 18,007 edges); top hotspots include BaseIpcHandler.handleError (fan_in=34), createLogger (17), getPlatformAdapter (16, 28 inbound callers), and createSubscription (12)."
+    }
+  ]
+}
