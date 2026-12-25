@@ -1,0 +1,14 @@
+function: registerViaDBus
+direction: inbound
+self_recursive: false
+recursive: false
+self_call_policy: omitted
+callers_total: 4
+callers_total_relation: unknown
+callers: 4  (rows: name hop; qn = group prefix empty ? name : prefix + "." + name; "" marks empty prefix)
+working_dir-c_097bf5a81629407a-upstream-repo.src.main.managers.hotkeyManager.HotkeyManager:
+  _registerViaDBusDirect 1
+  _requestWaylandRegistration 2
+  registerShortcuts 3
+  setIndividualEnabled 3
+
