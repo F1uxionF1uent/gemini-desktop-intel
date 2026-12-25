@@ -1,0 +1,90 @@
+project: working_dir-c_097bf5a81629407a-upstream-repo
+aspects_hint: "Summary view (default). More on request via aspects:[...] — structure, dependencies, routes, hotspots, boundaries, layers, clusters, file_tree — or [\"all\"] for everything."
+total_nodes: 5517
+total_edges: 18007
+node_labels: 16  (cols: label count)
+  Variable 1480
+  Method 953
+  Function 841
+  File 654
+  Module 645
+  Section 388
+  Interface 178
+  Type 143
+  Class 91
+  Folder 86
+  EnvVar 43
+  Process 9
+  Route 3
+  Branch 1
+  Channel 1
+  Project 1
+edge_types: 24  (cols: type count)
+  USAGE 5923
+  DEFINES 4731
+  CALLS 2600
+  IMPORTS 1959
+  DEFINES_METHOD 953
+  CONTAINS_FILE 654
+  MENTIONS 371
+  REFERENCES_FILE 191
+  CONFIGURES 123
+  WRITES 115
+  CONTAINS_FOLDER 80
+  SIMILAR_TO 80
+  SEMANTICALLY_RELATED 61
+  INHERITS 31
+  TESTS_FILE 29
+  RAISES 28
+  SPAWNS 22
+  OVERRIDE 21
+  TESTS 17
+  IMPLEMENTS 9
+  CALL_REFERENCE 3
+  HTTP_CALLS 3
+  LISTENS_ON 2
+  HAS_BRANCH 1
+languages: 5  (cols: language files)
+  TypeScript 507
+  JavaScript 24
+  CSS 20
+  YAML 11
+  HTML 4
+packages: 15  (cols: name nodes fan_in fan_out)
+  e2e 777 0 0
+  main 596 0 0
+  renderer 239 0 0
+  unit 190 0 0
+  coordinated 73 0 0
+  integration 69 0 0
+  preload 66 0 0
+  shared 63 0 0
+  helpers 63 0 0
+  wdio 21 0 0
+  types 17 0 0
+  release 11 0 0
+  sitemap 6 0 0
+  entitlements 4 0 0
+  dbus-hotkey-test 3 0 0
+entry_points: 20  (cols: qn file)
+  working_dir-c_097bf5a81629407a-upstream-repo.config.wdio.chromedriver-options.getChromedriverOptions config/wdio/chromedriver-options.js
+  working_dir-c_097bf5a81629407a-upstream-repo.config.wdio.electron-args.getAppArgs config/wdio/electron-args.js
+  working_dir-c_097bf5a81629407a-upstream-repo.config.wdio.electron-args.ensureArmChromedriver config/wdio/electron-args.js
+  working_dir-c_097bf5a81629407a-upstream-repo.config.wdio.electron-args.killOrphanElectronProcesses config/wdio/electron-args.js
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.getPlatformAdapter src/main/platform/platformAdapterFactory.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.platform.platformAdapterFactory.resetPlatformAdapterForTests src/main/platform/platformAdapterFactory.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.store.deepMerge src/main/store.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.__mocks__.logger.resetMockLogger src/main/utils/__mocks__/logger.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.getBaseWebPreferences src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.isInternalDomain src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.isOAuthDomain src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.getTitleBarStyle src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.getDevUrl src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.constants.getWaylandPlatformStatus src/main/utils/constants.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.electronAcceleratorToXdg src/main/utils/dbusFallback.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.getActivationSignalStats src/main/utils/dbusFallback.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.clearActivationSignalHistory src/main/utils/dbusFallback.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.isDBusFallbackAvailable src/main/utils/dbusFallback.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.registerViaDBus src/main/utils/dbusFallback.ts
+  working_dir-c_097bf5a81629407a-upstream-repo.src.main.utils.dbusFallback.destroySession src/main/utils/dbusFallback.ts
+
