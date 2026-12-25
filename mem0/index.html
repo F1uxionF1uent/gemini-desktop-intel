@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mem0 · gemini-desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e2dfd7;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --badge-official-bg: #dcfce7;
+  --badge-official-fg: #166534;
+  --badge-custom-bg: #e0e7ff;
+  --badge-custom-fg: #3730a3;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --code-bg: #efede7;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-alt: #20242e;
+  --text: #eceef2;
+  --muted: #9ca3af;
+  --border: #2a2f3a;
+  --accent: #2dd4bf;
+  --accent-soft: #132c2a;
+  --badge-official-bg: #143625;
+  --badge-official-fg: #86efac;
+  --badge-custom-bg: #1e2442;
+  --badge-custom-fg: #a5b4fc;
+  --warn-bg: #3b2a10;
+  --warn-fg: #fcd34d;
+  --code-bg: #232732;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "IRANSans", system-ui, -apple-system, sans-serif;
+  line-height: 1.78;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+.container {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  padding-block: 24px 88px;
+}
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 20px;
+}
+.eyebrow {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.theme-toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle svg { inline-size: 20px; block-size: 20px; }
+h1 {
+  font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+  line-height: 1.35;
+  margin-block: 0 12px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.2rem;
+  margin-block: 32px 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+h3 {
+  font-size: 1.03rem;
+  margin-block: 0 6px;
+  font-weight: 700;
+}
+p { margin-block: 0 14px; color: var(--text); }
+.lead { color: var(--muted); font-size: 0.98rem; }
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.callout {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block: 18px 24px;
+}
+.callout p:last-child { margin-block-end: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-block-end: 14px;
+  box-shadow: var(--shadow);
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.card-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.badge-official { background: var(--badge-official-bg); color: var(--badge-official-fg); }
+.badge-custom { background: var(--badge-custom-bg); color: var(--badge-custom-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 18px;
+}
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+ul.clean {
+  margin-block: 8px 16px;
+  padding-inline-start: 20px;
+}
+ul.clean li { margin-block-end: 8px; }
+.scroll-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  max-width: 100%;
+}
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+.ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ext-btn:hover { border-color: var(--accent); color: var(--accent); }
+.back-hub-btn {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+[data-theme="dark"] .back-hub-btn { color: #0b1414; }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px 18px;
+}
+.search-input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.filter-btn {
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+[data-theme="dark"] .filter-btn.active { color: #0b1414; }
+footer {
+  margin-block-start: 40px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="eyebrow">Mem0 Local + Cloud · gemini-desktop-repo</div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر تم روشن و تاریک"></button>
+    </header>
+    
+<h1>حافظه‌های اتمی Mem0 (محلی و ابری)</h1>
+<p class="lead">۱۸ واقعیت تاییدشده و غیرحساس دربارهٔ معماری بالادستی <code>bwendell/gemini-desktop</code> با هم‌ترازی کامل <code>memories.json</code> و پایگاه داده SQLite <code>mem0_local.db</code>.</p>
+
+<div class="callout">
+  <p>همگام‌سازی ابری در <strong>Mem0 Cloud</strong> با موفقیت انجام شد: ۱۸ از ۱۸ حافظه بارگذاری شد (صفر خطا) تحت شناسه <code>user_id: gemini-desktop-repo</code>. برای مدیریت و جستجو به <a href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">داشبورد Mem0 Cloud</a> بروید.</p>
+</div>
+
+<div class="search-bar">
+  <input id="mem-search" class="search-input" type="search" placeholder="جستجو در ۱۸ حافظه اتمی...">
+  <button class="filter-btn active" data-cat="all" type="button">همه</button><button class="filter-btn" data-cat="architecture" type="button">architecture</button><button class="filter-btn" data-cat="auth" type="button">auth</button><button class="filter-btn" data-cat="hotspots" type="button">hotspots</button><button class="filter-btn" data-cat="packaging" type="button">packaging</button><button class="filter-btn" data-cat="patch-surface" type="button">patch-surface</button><button class="filter-btn" data-cat="platform" type="button">platform</button><button class="filter-btn" data-cat="sandbox" type="button">sandbox</button><button class="filter-btn" data-cat="security" type="button">security</button><button class="filter-btn" data-cat="status" type="button">status</button><button class="filter-btn" data-cat="updates" type="button">updates</button><button class="filter-btn" data-cat="wayland" type="button">wayland</button><button class="filter-btn" data-cat="x11" type="button">x11</button>
+</div>
+
+<div id="mem-list"><div class="card mem-card" data-cat="architecture">
+      <div class="card-head"><code>gd-01</code><span class="badge badge-custom">architecture</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">bwendell/gemini-desktop (v0.12.1, MIT, commit 6dae4a7e) is NOT a port of Google&#x27;s Windows .exe binary; it is a cross-platform Electron 39 + React 19 + TypeScript 5.9 desktop wrapper embedding https://gemini.google.com/app inside a frameless iframe.</p>
+    </div><div class="card mem-card" data-cat="status">
+      <div class="card-head"><code>gd-02</code><span class="badge badge-custom">status</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">Upstream bwendell/gemini-desktop is marked on hiatus / not actively maintained as of July 2026 (issue #389), with zero telemetry and MIT license.</p>
+    </div><div class="card mem-card" data-cat="packaging">
+      <div class="card-head"><code>gd-03</code><span class="badge badge-custom">packaging</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">config/electron-builder.config.cjs packages Linux x64 as AppImage, deb, rpm, and tar.gz using electron-builder 26.8.1 with executableName &#x27;gemini-desktop&#x27; and appId &#x27;com.benwendell.gemini-desktop&#x27;.</p>
+    </div><div class="card mem-card" data-cat="packaging">
+      <div class="card-head"><code>gd-04</code><span class="badge badge-custom">packaging</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">Linux builds set npmRebuild=true (needed for dbus-next/usocket native deps) while Windows builds set npmRebuild=false; ~677MB of non-target @node-llama-cpp binaries are excluded and .node files are unpacked via asarUnpack.</p>
+    </div><div class="card mem-card" data-cat="packaging">
+      <div class="card-head"><code>gd-05</code><span class="badge badge-custom">packaging</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">Debian package dependencies declared in config/electron-builder.config.cjs are libnotify4, libxtst6, libnss3, and libasound2, with recommends libayatana-appindicator3-1.</p>
+    </div><div class="card mem-card" data-cat="sandbox">
+      <div class="card-head"><code>gd-06</code><span class="badge badge-custom">sandbox</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/utils/sandboxInit.ts MUST be the very first import in src/main/main.ts to run before ES module import hoisting evaluates BASE_WEB_PREFERENCES in constants.ts.</p>
+    </div><div class="card mem-card" data-cat="sandbox">
+      <div class="card-head"><code>gd-07</code><span class="badge badge-custom">sandbox</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/utils/sandboxDetector.ts detects Ubuntu 24.04+ AppArmor unprivileged userns restriction (/proc/sys/kernel/apparmor_restrict_unprivileged_userns), unprivileged_userns_clone=0, and missing SUID chrome-sandbox before appending --no-sandbox.</p>
+    </div><div class="card mem-card" data-cat="sandbox">
+      <div class="card-head"><code>gd-08</code><span class="badge badge-custom">sandbox</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">V8_SANDBOX_INCOMPATIBLE_KERNEL_MAJOR is set to 7 in sandboxDetector.ts: on Linux kernel 7.x+, dbus-next and node-llama-cpp are blocked from loading to avoid fatal v8_ArrayBuffer_NewBackingStore startup crashes.</p>
+    </div><div class="card mem-card" data-cat="platform">
+      <div class="card-head"><code>gd-09</code><span class="badge badge-custom">platform</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/platform/platformAdapterFactory.ts selects a cached PlatformAdapter singleton: LinuxWaylandAdapter, LinuxX11Adapter, WindowsAdapter, or MacAdapter.</p>
+    </div><div class="card mem-card" data-cat="platform">
+      <div class="card-head"><code>gd-10</code><span class="badge badge-custom">platform</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">Both Linux adapters set app.setName(&#x27;gemini-desktop&#x27;), --class=gemini-desktop (WM_CLASS/app_id), and desktopName=&#x27;gemini-desktop&#x27;; native dock/taskbar badges return false on Linux.</p>
+    </div><div class="card mem-card" data-cat="wayland">
+      <div class="card-head"><code>gd-11</code><span class="badge badge-custom">wayland</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/utils/waylandDetector.ts detects XDG_SESSION_TYPE=wayland, DEs (kde, gnome, hyprland, sway, cosmic, deepin), and D-Bus session bus availability.</p>
+    </div><div class="card mem-card" data-cat="wayland">
+      <div class="card-head"><code>gd-12</code><span class="badge badge-custom">wayland</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">LinuxWaylandAdapter intentionally avoids Chromium&#x27;s GlobalShortcutsPortal flag (false positives on KDE Plasma 6) and routes hotkeys through src/main/utils/dbusFallback.ts using dynamically imported dbus-next and XDG Desktop Portal GlobalShortcuts.</p>
+    </div><div class="card mem-card" data-cat="x11">
+      <div class="card-head"><code>gd-13</code><span class="badge badge-custom">x11</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">LinuxX11Adapter disables global hotkeys entirely (mode=&#x27;disabled&#x27;) because Electron&#x27;s globalShortcut API is not used for X11 in this repo.</p>
+    </div><div class="card mem-card" data-cat="security">
+      <div class="card-head"><code>gd-14</code><span class="badge badge-custom">security</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/utils/security.ts strips X-Frame-Options and CSP frame-ancestors strictly on allowlisted Google/Gemini domains (plus localhost for tests) and blocks webview creation via will-attach-webview.</p>
+    </div><div class="card mem-card" data-cat="auth">
+      <div class="card-head"><code>gd-15</code><span class="badge badge-custom">auth</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/windows/authWindow.ts opens Google OAuth using the shared Electron defaultSession cookie jar, denies certificate errors in production, and auto-closes upon navigating back to gemini.google.com.</p>
+    </div><div class="card mem-card" data-cat="updates">
+      <div class="card-head"><code>gd-16</code><span class="badge badge-custom">updates</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">src/main/managers/updateManager.ts dynamically imports electron-updater to prevent headless Linux CI D-Bus hangs; on Linux, auto-update is enabled ONLY when process.env.APPIMAGE is set (deb/rpm/tar.gz use manual-update-only mode).</p>
+    </div><div class="card mem-card" data-cat="patch-surface">
+      <div class="card-head"><code>gd-17</code><span class="badge badge-custom">patch-surface</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">The cleanest external bridge patch surface consists of src/shared/constants/ipc-channels.ts, src/preload/preload.ts (contextBridge window.electronAPI), src/main/managers/ipcManager.ts (BaseIpcHandler registry), src/main/ApplicationContext.ts, and src/main/utils/injectionScript.ts.</p>
+    </div><div class="card mem-card" data-cat="hotspots">
+      <div class="card-head"><code>gd-18</code><span class="badge badge-custom">hotspots</span></div>
+      <p dir="ltr" style="text-align:left;margin-block-end:0">codebase-memory-mcp 0.13.0 indexed 660 files (5,517 nodes, 18,007 edges); top hotspots include BaseIpcHandler.handleError (fan_in=34), createLogger (17), getPlatformAdapter (16, 28 inbound callers), and createSubscription (12).</p>
+    </div></div>
+
+<script>
+(function() {
+  const input = document.getElementById('mem-search');
+  const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll('.mem-card'));
+  let activeCat = 'all';
+  function apply() {
+    const q = (input.value || '').toLowerCase().trim();
+    cards.forEach(c => {
+      const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
+      const matchQ = !q || c.textContent.toLowerCase().includes(q);
+      c.style.display = (matchCat && matchQ) ? '' : 'none';
+    });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeCat = b.dataset.cat;
+    apply();
+  }));
+  input.addEventListener('input', apply);
+})();
+</script>
+
+    <footer>
+      تهیه‌شده از سورس بالادستی <code>bwendell/gemini-desktop</code> در کامیت <code>6dae4a7e</code> (بدون دستکاری در فورک تمیز و بدون کدهای پچ پل).
+    </footer>
+  </main>
+  <a class="back-hub-btn" href="../index.html" aria-label="بازگشت به هاب اصلی">→ بازگشت به هاب</a>
+  
+<script>
+(function() {
+  const key = 'gd-intel-theme';
+  const saved = localStorage.getItem(key);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', initial);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function render(t) { btn.innerHTML = t === 'dark' ? sunIcon : moonIcon; }
+  render(initial);
+  btn.addEventListener('click', function() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(key, next);
+    render(next);
+  });
+})();
+</script>
+
+</body>
+</html>
